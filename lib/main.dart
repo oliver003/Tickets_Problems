@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:ticket_ilumel_1/paginas/soporte.dart';
+//import 'package:ticket_ilumel_1/paginas/administrador.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
-void main() {
-  runApp(const MainApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  runApp(MainApp());
 }
 
 class MainApp extends StatelessWidget {
@@ -10,13 +18,115 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) { 
     return MaterialApp(
-      title: 'Mi app Flutter',
-      home: Scaffold(
-        appBar: AppBar(title: Text('Hola Flutter')),
-        body: Center(
-          child: Text('Goku le ganara a Saitama'),
-        ),
+      title: 'Soluciones de Problemas de CPU', // titulo del apartado
+      theme: ThemeData(
+        primarySwatch: Colors.blueGrey,
+        useMaterial3: true,
+      ),
+      home: const CPUSolutionsPage(),
+    );
+  }
+}
+
+class CPUSolutionsPage extends StatelessWidget {
+  const CPUSolutionsPage({super.key});
+  //Lista de las soluciones de los problemas, el objeto se llama ProblemasCPU para manipularlo todo junto en el diseño
+  final List<Map<String, String>> problemasCPU = const [
+    {
+      'problema': 'Sobrecalentamiento',
+      'solucion': 'Verifica que el ventilador funcione correctamente, limpia el polvo del disipador y asegúrate de tener buena ventilación en el gabinete.'
+    },
+    {
+      'problema': 'Ruido extraño',
+      'solucion': 'Podría ser el ventilador sucio o dañado. Revisa si hay cables rozando con las aspas o cambia el ventilador si es necesario.'
+    },
+    {
+      'problema': 'Encendido intermitente o no enciende',
+      'solucion': 'Comprueba la fuente de poder, el botón de encendido, y que la CPU esté correctamente conectada a la placa madre.'
+    },
+    {
+      'problema': 'La PC se reinicia sola',
+      'solucion': 'Puede ser un problema de temperatura, fuente de poder inestable o fallos de RAM. Revisa con herramientas de diagnóstico.'
+    },
+    {
+      'problema': 'Lentitud en el rendimiento',
+      'solucion': 'Asegúrate de que el CPU no esté siendo sobrecargado por procesos en segundo plano, virus o software mal optimizado.'
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Problemas comunes de CPU'),  // Titulo del apartado
+        centerTitle: true,
+      ),
+      body: ListView(
+        padding: EdgeInsets.symmetric(vertical: 8), // Crea un borde para los elementos de la pantalla de manera vertical
+        children: [
+          ...problemasCPU.map((problema) {
+            return Column(
+              children: [
+                ExpansionTile(
+                  title: Text(
+                    problema['problema']!,
+                    style: TextStyle(fontWeight: FontWeight.bold), // Diseño de los titulos de la lista
+                  ),
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(16), // Crea un borde para los elementos de la pantalla hacia todos los lados
+                      child: Text(
+                        problema['solucion']!,
+                        style: TextStyle(color: Colors.black87), // Diseño de los subtitulos de la lista //
+                      ),
+                    ),
+                  ],
+                ),
+                //Divider(
+                  //thickness: 1,
+                  //color: Colors.grey[300],
+                  //height: 0,
+                //),
+                SizedBox(height: 8),
+              ],
+            );
+          }),
+
+         SizedBox(height: 20), // distancia de la lista
+
+          // boton de soporte tecnico
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton.icon(
+                    icon: Icon(Icons.support_agent), // Paquete de iconos de Flutter
+                    label: Text('Contactar soporte técnico'), // Texto del boton
+                    style: ElevatedButton.styleFrom(
+                      // Aqui editas el estilo del boton
+                    ),
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('Redirigiendo al soporte técnico...'), // Texto en cuanto le das click
+                          duration: Duration(seconds: 2), // Duracion de la ventana desplegada
+                        ),
+                      );
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => Support()), // Pagina a la que se conecta el boton
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
 }
+
+
