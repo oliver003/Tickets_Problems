@@ -10,11 +10,11 @@ class PinAccessPage extends StatefulWidget {
 
 class _PinAccessPageState extends State<PinAccessPage> {
   final TextEditingController _pinController = TextEditingController();
-  final String PIN = "1234"; // El PIN de acceso
+  final String pin = "1234"; // El PIN de acceso
   String? _error;
 
   void _checkPin() {
-    if (_pinController.text == PIN) { // Verificador del PIN
+    if (_pinController.text == pin) { // Verificador del PIN
       widget.onSuccess();
     } else {
       setState(() {

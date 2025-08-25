@@ -13,6 +13,7 @@ class Support extends StatelessWidget {
     final TextEditingController descriptionController = TextEditingController();
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         title: Text("Soporte Técnico"),
         centerTitle: true,

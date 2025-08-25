@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:ticket_ilumel_1/paginas/pin.dart';
-import 'package:ticket_ilumel_1/paginas/admin_mode.dart';
+import 'package:ticket_ilumel_1/admin/pin.dart';
+import 'package:ticket_ilumel_1/admin/administrador.dart';
 
 class Admin extends StatelessWidget {
   const Admin({super.key});
