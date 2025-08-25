@@ -45,6 +45,8 @@ class Support extends StatelessWidget {
                         'Correo': emailController.text,
                         'Asunto': subjectController.text,
                         'Descripcion': descriptionController.text,
+                        'Status': 'Abierto',
+                        'Fecha': Timestamp.now(),
                       });
 
                       if (context.mounted) {
