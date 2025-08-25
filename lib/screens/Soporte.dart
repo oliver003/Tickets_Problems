@@ -38,6 +38,28 @@ class Support extends StatelessWidget {
               ElevatedButton(
                 onPressed: () {
                   if (formKey.currentState!.validate()) {
+                    try {
+                      await FirebaseFirestore.instance.collection('Registro-Tickets').add({
+                        'Nombre': nameController.text,
+                        'Correo': emailController.text,
+                        'Asunto': subjectController.text,
+                        'Descripcion': descriptionController.text,
+                        'Status': 'Abierto',
+                        'Fecha': Timestamp.now(),
+                      });
+
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('✅ Ticket enviado')),
+                        );
+                      }
+                    } catch (e) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('❌ Error: $e')),
+                        );
+                      }
+                    }
                     // Aquí puedes manejar el envío del ticket
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text('Ticket enviado')),
