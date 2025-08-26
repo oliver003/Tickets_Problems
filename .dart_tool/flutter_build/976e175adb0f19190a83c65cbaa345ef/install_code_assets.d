@@ -1,0 +1,1 @@
+ C:\\Users\\reyes\\OneDrive\\Escritorio\\Soporte_Tecnico\\soporte_tecnico_app\\.dart_tool\\flutter_build\\976e175adb0f19190a83c65cbaa345ef\\native_assets.json: 
