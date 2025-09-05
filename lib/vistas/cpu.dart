@@ -47,7 +47,8 @@ class CPUSolutionsPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Text('Problemas comunes de CPU'),  // Titulo del apartado
+        backgroundColor: Colors.white,
+        title: Text('Problemas comunes con CPU'),  // Titulo del apartado
         centerTitle: true,
       ),
       body: ListView(

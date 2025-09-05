@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:ticket_ilumel_1/main.dart';
 
 class Support extends StatelessWidget {
   const Support({super.key});
@@ -12,9 +13,19 @@ class Support extends StatelessWidget {
     final TextEditingController subjectController = TextEditingController();
     final TextEditingController descriptionController = TextEditingController();
 
+  final String setAsunto = AppData.asunto;
+  subjectController.text = setAsunto;
+
+    /*final String? asunto = ModalRoute.of(context)!.settings.arguments as String?;
+
+    if (asunto != null && asunto.isNotEmpty) {
+      subjectController.text = asunto;
+    }*/
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
         title: Text("Soporte Técnico"),
         centerTitle: true,
       ),
@@ -45,7 +56,7 @@ class Support extends StatelessWidget {
                         'Correo': emailController.text,
                         'Asunto': subjectController.text,
                         'Descripcion': descriptionController.text,
-                        'Status': 'Abierto',
+                        'Status': 'Pendiente',
                         'Fecha': Timestamp.now(),
                       });
 
@@ -130,8 +141,9 @@ class Support extends StatelessWidget {
       ),
       child: TextFormField(
         controller: subjectController,
+        readOnly: true,
         decoration: InputDecoration(
-          labelText: 'Asunto', // Texto de la caja de texto
+          //labelText: 'Asunto', // Texto de la caja de texto
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14), // Separacion del texto del borde de la caja de texto
         ),

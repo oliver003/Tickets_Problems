@@ -28,7 +28,11 @@ class ups_screen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(title: const Text('Problemas con los UPS')),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        title: const Text('Problemas comunes con UPS'),
+        centerTitle: true
+      ),
       body: ListView(
         children: [
           ...problemasUPS.map((problema) {

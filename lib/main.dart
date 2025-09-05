@@ -4,12 +4,19 @@ import 'package:ticket_ilumel_1/vistas/bienvenidos_screen.dart';
 import 'package:ticket_ilumel_1/vistas/categoria.dart';
 import 'package:ticket_ilumel_1/vistas/impresora.dart';
 import 'package:ticket_ilumel_1/vistas/cpu.dart';
-import 'package:ticket_ilumel_1/vistas/printer_problem.dart';
+import 'package:ticket_ilumel_1/vistas/celulares.dart';
 import 'package:ticket_ilumel_1/vistas/ups.dart';
+import 'package:ticket_ilumel_1/vistas/soporte.dart';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:ticket_ilumel_1/firebase_options.dart';
 
+import 'package:ticket_ilumel_1/admin/administrador.dart';
+import 'package:ticket_ilumel_1/admin/admin_mode.dart';
+
+class AppData {
+  static String asunto = '';
+}
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,8 +40,11 @@ class MainApp extends StatelessWidget {
         '/Categoria': (context) => const categoria_pantalla(),
         '/Impresora':(context)=> const Impresora(),
         '/Cpu':(context)=> const CPUSolutionsPage(),
-        '/Celulares':(context)=> const PrinterProblemsScreen(),
+        '/Celulares':(context)=> const Cellphone(),
         '/Ups':(context)=> const ups_screen(),
+        '/Admin':(context)=> const AdminPanel(),
+        '/Soporte':(context)=> const Support(),
+        '/AdminMode':(context)=> const Admin(),
       },
     );
   }

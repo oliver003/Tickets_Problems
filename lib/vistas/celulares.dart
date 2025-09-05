@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import'package:ticket_ilumel_1/vistas/soporte.dart';
-class PrinterProblemsScreen extends StatelessWidget {
-  const PrinterProblemsScreen({super.key});
+class Cellphone extends StatelessWidget {
+  const Cellphone({super.key});
 
   final List<Map<String, String>> problemasCelulares = const [
   {
@@ -46,7 +46,11 @@ class PrinterProblemsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(title: const Text('Problemas con los celulares')),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        title: const Text('Problemas comunes con Celulares'),
+        centerTitle: true
+      ),
       body: ListView(
         children: [
           ...problemasCelulares.map((problema) {

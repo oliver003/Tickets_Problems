@@ -21,7 +21,8 @@ class Impresora extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text('Posibles Soluciones'),
+        backgroundColor: Colors.white,
+        title: const Text('Problemas comunes con Impresoras'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16.0),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ticket_ilumel_1/main.dart';
 
 // ignore: camel_case_types
 class categoria_pantalla extends StatelessWidget {
@@ -9,17 +10,27 @@ class categoria_pantalla extends StatelessWidget {
     String categoriaSeleccionada = '';
     int contadorErrores = 0;
 
+    // Mapa para asociar value -> texto mostrado en el child
+    final Map<String, String> categorias = {
+      '/Impresora': 'Impresora',
+      '/Cpu': 'CPU',
+      '/Celulares': 'Celulares',
+      '/Ups': 'UPS',
+      '/Soporte': 'Otros',
+    };
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text('Categorías'),
+        backgroundColor: Colors.white,
+        title: const Text('Categoría'),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
         child: Column(
           children: [
             const Text(
-              'Categorías',
+              'Selecciona la categoría de tu problema',
               style: TextStyle(fontSize: 24.0),
             ),
             const SizedBox(height: 20.0),
@@ -45,9 +56,14 @@ class categoria_pantalla extends StatelessWidget {
                   value: '/Ups',
                   child: Text('UPS'),
                 ),
+                DropdownMenuItem(
+                  value: '/Soporte',
+                  child: Text('Otros'),
+                ),
               ],
               onChanged: (value) {
                 categoriaSeleccionada = value.toString();
+                AppData.asunto = categorias[value]!; // recogida del texto del child
               },
             ),
             const SizedBox(height: 20.0),

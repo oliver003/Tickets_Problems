@@ -48,6 +48,14 @@ class WelcomeScreen extends StatelessWidget {
                   child: const Text('Comenzar'),
                 ),
               ),
+              SizedBox(
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/AdminMode');
+                  },
+                  child: const Text('admin'),
+                ),
+              ),
             ],
           ),
         ),
