@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:ticket_ilumel_1/admin/administrador.dart';
 
 class PinAccessPage extends StatefulWidget {
-  final VoidCallback onSuccess;
-  const PinAccessPage({super.key, required this.onSuccess});
+  const PinAccessPage({super.key});
 
   @override
   State<PinAccessPage> createState() => _PinAccessPageState();
@@ -15,7 +15,10 @@ class _PinAccessPageState extends State<PinAccessPage> {
 
   void _checkPin() {
     if (_pinController.text == pin) { // Verificador del PIN
-      widget.onSuccess();
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const AdminPanel()),
+      );
     } else {
       setState(() {
         _error = "PIN incorrecto"; // Texto del PIN incorrecto
@@ -51,7 +54,7 @@ class _PinAccessPageState extends State<PinAccessPage> {
             ),
             SizedBox(height: 20), // Separacion de la caja de texto del PIN
             ElevatedButton(
-              onPressed: _checkPin,
+              onPressed: _checkPin, // Funcion para checkear el PIN
               child: Text("Acceder"), // Texto del boton 
             ),
           ],

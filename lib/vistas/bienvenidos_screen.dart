@@ -1,7 +1,50 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 
-class WelcomeScreen extends StatelessWidget {
+class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
+
+  @override
+  State<WelcomeScreen> createState() => _WelcomeScreenState();
+}
+
+class _WelcomeScreenState extends State<WelcomeScreen> {
+  String _modo = "Comenzar"; // Texto inicial del botón
+  Timer? _timer;
+  int _contador = 0;
+
+  void _onLongPressStart(LongPressStartDetails details) {
+    int duracion = _modo == "Comenzar" ? 5 : 3; // 5s para activar admin, 3s para volver
+    _contador = duracion;
+
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      setState(() {
+        _contador--;
+      });
+
+      if (_contador == 0) {
+        timer.cancel();
+        setState(() {
+          _modo = _modo == "Comenzar" ? "Modo Administrador" : "Comenzar";
+        });
+      }
+    });
+  }
+
+  void _onLongPressEnd(LongPressEndDetails details) {
+    _timer?.cancel();
+    setState(() {
+      _contador = 0; // Reinicia contador visual
+    });
+  }
+
+  void _onPressed() {
+    if (_modo == "Comenzar") {
+      Navigator.pushNamed(context, '/Categoria');
+    } else if (_modo == "Modo Administrador") {
+      Navigator.pushNamed(context, '/PIN');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -14,11 +57,9 @@ class WelcomeScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const SizedBox(height: 30),
-              
-              // Elemento visual alternativo (placeholder)
+
               const FlutterLogo(size: 120),
 
-              // Título y descripción
               const Column(
                 children: [
                   Text(
@@ -38,22 +79,19 @@ class WelcomeScreen extends StatelessWidget {
                 ],
               ),
 
-              // Botón para continuar
               SizedBox(
                 width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushNamed(context, '/Categoria');
-                  },
-                  child: const Text('Comenzar'),
-                ),
-              ),
-              SizedBox(
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushNamed(context, '/AdminMode');
-                  },
-                  child: const Text('admin'),
+                child: GestureDetector(
+                  onLongPressStart: _onLongPressStart,
+                  onLongPressEnd: _onLongPressEnd,
+                  child: ElevatedButton(
+                    onPressed: _onPressed,
+                    child: Text(
+                      _contador > 0
+                          ? "$_modo (${_contador}s)"
+                          : _modo,
+                    ),
+                  ),
                 ),
               ),
             ],

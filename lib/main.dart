@@ -12,8 +12,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:ticket_ilumel_1/firebase_options.dart';
 
 import 'package:ticket_ilumel_1/admin/administrador.dart';
-import 'package:ticket_ilumel_1/admin/admin_mode.dart';
-
+import 'package:ticket_ilumel_1/admin/pin.dart';
 class AppData {
   static String asunto = '';
 }
@@ -44,7 +43,7 @@ class MainApp extends StatelessWidget {
         '/Ups':(context)=> const ups_screen(),
         '/Admin':(context)=> const AdminPanel(),
         '/Soporte':(context)=> const Support(),
-        '/AdminMode':(context)=> const Admin(),
+        '/PIN':(context)=> const PinAccessPage(),
       },
     );
   }
