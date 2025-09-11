@@ -16,18 +16,22 @@ class Support extends StatelessWidget {
   final String setAsunto = AppData.asunto;
   subjectController.text = setAsunto;
 
-    /*final String? asunto = ModalRoute.of(context)!.settings.arguments as String?;
-
-    if (asunto != null && asunto.isNotEmpty) {
-      subjectController.text = asunto;
-    }*/
-
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
+            appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Soporte Técnico"),
         centerTitle: true,
+        title: GestureDetector(
+          onTap: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Logo presionado 👋'),
+                duration: Duration(seconds: 2),
+              ),
+            );
+          },
+          child: const FlutterLogo(size: 40), // 👈 logo por defecto de Flutter
+        ),
       ),
       body: Padding(
         padding: EdgeInsets.all(16.0),
@@ -35,6 +39,17 @@ class Support extends StatelessWidget {
           key: formKey,
           child: ListView(
             children: [
+              Text(
+                "Soporte Técnico",
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 24),
+
               inputNombre(nameController),
               SizedBox(height: 16),
               
@@ -170,7 +185,7 @@ class Support extends StatelessWidget {
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14), // Separacion del texto del borde de la caja de texto
         ),
-        maxLines: 4,
+        maxLines: 8,
         validator: (value) {
           if (value == null || value.isEmpty) {
             return 'Por favor ingrese la descripción'; // Texto del mensaje de error

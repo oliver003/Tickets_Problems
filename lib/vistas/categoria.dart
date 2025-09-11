@@ -23,7 +23,18 @@ class categoria_pantalla extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: const Text('Categoría'),
+        centerTitle: true,
+        title: GestureDetector(
+          onTap: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Logo presionado 👋'),
+                duration: Duration(seconds: 2),
+              ),
+            );
+          },
+          child: const FlutterLogo(size: 40), // 👈 logo por defecto de Flutter
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),

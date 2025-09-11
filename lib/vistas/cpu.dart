@@ -48,12 +48,34 @@ class CPUSolutionsPage extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text('Problemas comunes con CPU'),  // Titulo del apartado
         centerTitle: true,
+        title: GestureDetector(
+          onTap: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Logo presionado 👋'),
+                duration: Duration(seconds: 2),
+              ),
+            );
+          },
+          child: const FlutterLogo(size: 40), // 👈 logo por defecto de Flutter
+        ),
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(vertical: 8), // Crea un borde para los elementos de la pantalla de manera vertical
         children: [
+          // ✅ Título movido al body
+          const Padding(
+            padding: EdgeInsets.all(16.0),
+            child: Text(
+              'Problemas comunes con CPU',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
           ...problemasCPU.map((problema) {
             return Column(
               children: [

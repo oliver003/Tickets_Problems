@@ -106,12 +106,35 @@ class AdminPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
+            appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Panel de Administrador")
+        centerTitle: true,
+        title: GestureDetector(
+          onTap: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Logo presionado 👋'),
+                duration: Duration(seconds: 2),
+              ),
+            );
+          },
+          child: const FlutterLogo(size: 40), // 👈 logo por defecto de Flutter
         ),
+      ),
       body: ListView(
         children: [
+          const Padding(
+            padding: EdgeInsets.all(16.0),
+            child: Text(
+              'Panel de Administrador',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          SizedBox(height: 20),
           ExpansionTile(
             title: Center(
               child: Text(

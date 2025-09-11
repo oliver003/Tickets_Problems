@@ -46,13 +46,34 @@ class Cellphone extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
+        appBar: AppBar(
         backgroundColor: Colors.white,
-        title: const Text('Problemas comunes con Celulares'),
-        centerTitle: true
+        centerTitle: true,
+        title: GestureDetector(
+          onTap: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Logo presionado 👋'),
+                duration: Duration(seconds: 2),
+              ),
+            );
+          },
+          child: const FlutterLogo(size: 40), // 👈 logo por defecto de Flutter
+        ),
       ),
       body: ListView(
         children: [
+          const Padding(
+            padding: EdgeInsets.all(16.0),
+            child: Text(
+              'Problemas comunes con Celulares',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
           ...problemasCelulares.map((problema) {
             return Column(
               children: [

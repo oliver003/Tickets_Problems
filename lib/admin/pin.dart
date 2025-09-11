@@ -30,9 +30,20 @@ class _PinAccessPageState extends State<PinAccessPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
+            appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Acceso con PIN")
+        centerTitle: true,
+        title: GestureDetector(
+          onTap: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Logo presionado 👋'),
+                duration: Duration(seconds: 2),
+              ),
+            );
+          },
+          child: const FlutterLogo(size: 40), // 👈 logo por defecto de Flutter
+        ),
       ), // Texto de titulo y color de fondo
       body: Padding(
         padding: const EdgeInsets.all(24.0), // Crea un borde para los elementos de la pantalla hacia todos los lados

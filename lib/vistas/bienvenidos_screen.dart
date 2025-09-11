@@ -14,7 +14,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   int _contador = 0;
 
   void _onLongPressStart(LongPressStartDetails details) {
-    int duracion = _modo == "Comenzar" ? 5 : 3; // 5s para activar admin, 3s para volver
+    int duracion = _modo == "Comenzar" ? 3 : 3; // 3s para activar admin, 3s para volver
     _contador = duracion;
 
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
