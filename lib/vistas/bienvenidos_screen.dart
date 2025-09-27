@@ -49,7 +49,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Color.fromARGB(255, 10, 25, 47),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -57,9 +57,11 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const SizedBox(height: 30),
-
-              const FlutterLogo(size: 120),
-
+              Image.asset(
+                'assets/imagenes/Checkfix-logo-bg.png',
+                width: 270,
+                height: 270,
+              ),
               const Column(
                 children: [
                   Text(
@@ -67,13 +69,17 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
+                      color: Colors.white,
                     ),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 12),
                   Text(
                     'Te ayudamos a resolver tus problemas técnicos paso a paso.',
-                    style: TextStyle(fontSize: 16),
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.white,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ],

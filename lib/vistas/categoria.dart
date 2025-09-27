@@ -20,20 +20,23 @@ class categoria_pantalla extends StatelessWidget {
     };
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Color.fromARGB(255, 10, 25, 47),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Color.fromARGB(255, 10, 25, 47),
         centerTitle: true,
+        toolbarHeight: 100,
+        automaticallyImplyLeading: false, // <-- Esto elimina la flecha back
         title: GestureDetector(
           onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Logo presionado 👋'),
-                duration: Duration(seconds: 2),
-              ),
-            );
+            Navigator.pushNamed(context, '/');
           },
-          child: const FlutterLogo(size: 40), // 👈 logo por defecto de Flutter
+          child: SizedBox(
+            height: 100, // Ajusta la altura del logo
+            child: Image.asset(
+              'assets/imagenes/Checkfix-logo-bg.png',
+              fit: BoxFit.contain,
+            ),
+          ),
         ),
       ),
       body: Padding(
@@ -42,39 +45,45 @@ class categoria_pantalla extends StatelessWidget {
           children: [
             const Text(
               'Selecciona la categoría de tu problema',
-              style: TextStyle(fontSize: 24.0),
+              style: TextStyle(
+                fontSize: 24.0,
+                color: Colors.white,
+                ),
             ),
             const SizedBox(height: 20.0),
             DropdownButtonFormField(
               decoration: InputDecoration(
                 labelText: 'Seleccione una categoría',
+                labelStyle: TextStyle(color: Colors.white),
                 border: OutlineInputBorder(),
               ),
+              dropdownColor: Color.fromARGB(255, 10, 25, 47), // Fondo oscuro
+              style: TextStyle(color: Colors.white), // <-- Color del texto seleccionado
               items: const [
                 DropdownMenuItem(
                   value: '/Impresora',
-                  child: Text('Impresora'),
+                  child: Text('Impresora', style: TextStyle(color: Colors.white)),
                 ),
                 DropdownMenuItem(
                   value: '/Cpu',
-                  child: Text('CPU'),
+                  child: Text('CPU', style: TextStyle(color: Colors.white)),
                 ),
                 DropdownMenuItem(
                   value: '/Celulares',
-                  child: Text('Celulares'),
+                  child: Text('Celulares', style: TextStyle(color: Colors.white)),
                 ),
                 DropdownMenuItem(
                   value: '/Ups',
-                  child: Text('UPS'),
+                  child: Text('UPS', style: TextStyle(color: Colors.white)),
                 ),
                 DropdownMenuItem(
                   value: '/Soporte',
-                  child: Text('Otros'),
+                  child: Text('Otros', style: TextStyle(color: Colors.white)),
                 ),
               ],
               onChanged: (value) {
                 categoriaSeleccionada = value.toString();
-                AppData.asunto = categorias[value]!; // recogida del texto del child
+                AppData.asunto = categorias[value]!;
               },
             ),
             const SizedBox(height: 20.0),

@@ -7,6 +7,7 @@ import 'package:ticket_ilumel_1/vistas/cpu.dart';
 import 'package:ticket_ilumel_1/vistas/celulares.dart';
 import 'package:ticket_ilumel_1/vistas/ups.dart';
 import 'package:ticket_ilumel_1/vistas/soporte.dart';
+import 'package:ticket_ilumel_1/vistas/ticket.dart';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:ticket_ilumel_1/firebase_options.dart';
@@ -43,6 +44,7 @@ class MainApp extends StatelessWidget {
         '/Ups':(context)=> const ups_screen(),
         '/Admin':(context)=> const AdminPanel(),
         '/Soporte':(context)=> const Support(),
+        '/Ticket':(context)=> const Ticket(),
         '/PIN':(context)=> const PinAccessPage(),
       },
     );

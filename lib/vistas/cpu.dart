@@ -45,20 +45,23 @@ class CPUSolutionsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Color.fromARGB(255, 10, 25, 47),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Color.fromARGB(255, 10, 25, 47),
         centerTitle: true,
+        toolbarHeight: 100,
+        automaticallyImplyLeading: false, // <-- Esto elimina la flecha back
         title: GestureDetector(
           onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Logo presionado 👋'),
-                duration: Duration(seconds: 2),
-              ),
-            );
+            Navigator.pushNamed(context, '/');
           },
-          child: const FlutterLogo(size: 40), // 👈 logo por defecto de Flutter
+          child: SizedBox(
+            height: 100, // Ajusta la altura del logo
+            child: Image.asset(
+              'assets/imagenes/Checkfix-logo-bg.png',
+              fit: BoxFit.contain,
+            ),
+          ),
         ),
       ),
       body: ListView(
@@ -72,6 +75,7 @@ class CPUSolutionsPage extends StatelessWidget {
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
+                color: Colors.white,
               ),
               textAlign: TextAlign.center,
             ),
@@ -82,14 +86,19 @@ class CPUSolutionsPage extends StatelessWidget {
                 ExpansionTile(
                   title: Text(
                     problema['problema']!,
-                    style: TextStyle(fontWeight: FontWeight.bold), // Diseño de los titulos de la lista
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ), // Diseño de los titulos de la lista
                   ),
                   children: [
                     Padding(
                       padding: EdgeInsets.all(16), // Crea un borde para los elementos de la pantalla hacia todos los lados
                       child: Text(
                         problema['solucion']!,
-                        style: TextStyle(color: Colors.black87), // Diseño de los subtitulos de la lista //
+                        style: TextStyle(
+                          color: Colors.white,
+                        ), // Diseño de los subtitulos de la lista //
                       ),
                     ),
                   ],

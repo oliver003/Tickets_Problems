@@ -29,33 +29,37 @@ class _PinAccessPageState extends State<PinAccessPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-            appBar: AppBar(
-        backgroundColor: Colors.white,
+      backgroundColor: Color.fromARGB(255, 10, 25, 47),
+      appBar: AppBar(
+        backgroundColor: Color.fromARGB(255, 10, 25, 47),
         centerTitle: true,
+        toolbarHeight: 100,
+        automaticallyImplyLeading: false, // <-- Esto elimina la flecha back
         title: GestureDetector(
           onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Logo presionado 👋'),
-                duration: Duration(seconds: 2),
-              ),
-            );
+            Navigator.pushNamed(context, '/');
           },
-          child: const FlutterLogo(size: 40), // 👈 logo por defecto de Flutter
+          child: SizedBox(
+            height: 100, // Ajusta la altura del logo
+            child: Image.asset(
+              'assets/imagenes/Checkfix-logo-bg.png',
+              fit: BoxFit.contain,
+            ),
+          ),
         ),
-      ), // Texto de titulo y color de fondo
+      ),
       body: Padding(
         padding: const EdgeInsets.all(24.0), // Crea un borde para los elementos de la pantalla hacia todos los lados
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center, // Alineamiento
           children: [
-            Text("Ingrese el PIN de acceso", style: TextStyle(fontSize: 18)), // Diseño y texto 
+            Text("Ingrese el PIN de acceso", style: TextStyle(fontSize: 18, color: Colors.white)), // Diseño y texto 
             SizedBox(height: 20), // Separacion del texto de arriba
             TextField(
               controller: _pinController,
               keyboardType: TextInputType.number,
               obscureText: true, // Si quieres el texto oculto
+              style: TextStyle(color: Colors.white), // <-- Color de las bolitas
               maxLength: 4, // Tamaño maximo que puedes escribir en la caja de texto
               decoration: InputDecoration(
                 border: OutlineInputBorder(),

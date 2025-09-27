@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:ticket_ilumel_1/main.dart';
+import 'package:ticket_ilumel_1/vistas/ticket.dart';
 
 class Support extends StatelessWidget {
   const Support({super.key});
@@ -17,20 +18,23 @@ class Support extends StatelessWidget {
   subjectController.text = setAsunto;
 
     return Scaffold(
-      backgroundColor: Colors.white,
-            appBar: AppBar(
-        backgroundColor: Colors.white,
+      backgroundColor: Color.fromARGB(255, 10, 25, 47),
+      appBar: AppBar(
+        backgroundColor: Color.fromARGB(255, 10, 25, 47),
         centerTitle: true,
+        toolbarHeight: 100,
+        automaticallyImplyLeading: false, // <-- Esto elimina la flecha back
         title: GestureDetector(
           onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Logo presionado 👋'),
-                duration: Duration(seconds: 2),
-              ),
-            );
+            Navigator.pushNamed(context, '/');
           },
-          child: const FlutterLogo(size: 40), // 👈 logo por defecto de Flutter
+          child: SizedBox(
+            height: 100, // Ajusta la altura del logo
+            child: Image.asset(
+              'assets/imagenes/Checkfix-logo-bg.png',
+              fit: BoxFit.contain,
+            ),
+          ),
         ),
       ),
       body: Padding(
@@ -44,7 +48,7 @@ class Support extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  color: Colors.white,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -79,6 +83,23 @@ class Support extends StatelessWidget {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text('✅ Ticket enviado')),
                         );
+
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => TicketView(
+                              ticketData: {
+                                "titulo": "Reporte de Problema",
+                                "usuario": nameController.text,
+                                "correo": emailController.text,
+                                "descripcion": descriptionController.text,
+                                "asunto": subjectController.text,
+                                "fecha": DateTime.now().toString().substring(0, 16),
+                                "estado": "Pendiente"
+                              },
+                            ),
+                          ),
+                        );
                       }
                     } catch (e) {
                       if (context.mounted) {
@@ -106,8 +127,10 @@ class Support extends StatelessWidget {
       ),
       child: TextFormField(
         controller: nameController,
+        style: TextStyle(color: Colors.white), // <-- Color del texto a escribir
         decoration: InputDecoration(
           labelText: 'Nombre completo', // Texto de la caja de texto
+          //labelStyle: TextStyle(color: Colors.white),
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14), // Separacion del texto del borde de la caja de texto
         ),
@@ -129,6 +152,7 @@ class Support extends StatelessWidget {
       ),
       child: TextFormField(
         controller: emailController,
+        style: TextStyle(color: Colors.white), // <-- Color del texto a escribir
         decoration: InputDecoration(
           labelText: 'Correo electrónico', // Texto de la caja de texto
           border: InputBorder.none,
@@ -156,6 +180,7 @@ class Support extends StatelessWidget {
       ),
       child: TextFormField(
         controller: subjectController,
+        style: TextStyle(color: Colors.white), // <-- Color del texto a escribir
         readOnly: true,
         decoration: InputDecoration(
           //labelText: 'Asunto', // Texto de la caja de texto
@@ -180,6 +205,7 @@ class Support extends StatelessWidget {
       ),
       child: TextFormField(
         controller: descriptionController,
+        style: TextStyle(color: Colors.white), // <-- Color del texto a escribir
         decoration: InputDecoration(
           labelText: 'Descripción', // Texto de la caja de texto
           border: InputBorder.none,
