@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:soporte_tecnico_app/screens/Cpu.dart';
 
+
 class Support extends StatelessWidget {
   const Support({super.key});
 

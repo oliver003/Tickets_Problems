@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 class PinAccessPage extends StatefulWidget {
   final VoidCallback onSuccess;
   const PinAccessPage({super.key, required this.onSuccess});
@@ -10,11 +9,11 @@ class PinAccessPage extends StatefulWidget {
 
 class _PinAccessPageState extends State<PinAccessPage> {
   final TextEditingController _pinController = TextEditingController();
-  final String PIN = "1234"; // El PIN de acceso
+  final String pin = "1234"; // El PIN de acceso
   String? _error;
 
   void _checkPin() {
-    if (_pinController.text == PIN) { // Verificador del PIN
+    if (_pinController.text == pin) { // Verificador del PIN
       widget.onSuccess();
     } else {
       setState(() {
@@ -26,7 +25,11 @@ class _PinAccessPageState extends State<PinAccessPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Acceso con PIN")), // Texto de titulo
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        title: Text("Acceso con PIN")
+      ), // Texto de titulo y color de fondo
       body: Padding(
         padding: const EdgeInsets.all(24.0), // Crea un borde para los elementos de la pantalla hacia todos los lados
         child: Column(
@@ -52,6 +55,8 @@ class _PinAccessPageState extends State<PinAccessPage> {
             ),
           ],
         ),
-     ));
+      ),
+    );
+  }
 }
-}
+

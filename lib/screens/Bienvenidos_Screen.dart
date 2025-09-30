@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:soporte_tecnico_app/Administrador/Administrador.dart';
+
+
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -14,8 +17,8 @@ class WelcomeScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const SizedBox(height: 30),
-              
-              // Elemento visual alternativo (placeholder)
+
+              // Logo
               const FlutterLogo(size: 120),
 
               // Título y descripción
@@ -38,15 +41,33 @@ class WelcomeScreen extends StatelessWidget {
                 ],
               ),
 
-              // Botón para continuar
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushNamed(context, '/Categoria');
-                  },
-                  child: const Text('Comenzar'),
-                ),
+              // Botón de Comenzar y Admin
+              Column(
+                children: [
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.pushNamed(context, '/Categoria');
+                      },
+                      child: const Text('Comenzar'),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const AdminPanel()),
+                        );
+                      },
+                      icon: Icon(Icons.lock_outline),
+                      label: Text("Modo Administrador"),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

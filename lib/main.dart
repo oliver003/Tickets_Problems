@@ -6,12 +6,18 @@ import 'package:soporte_tecnico_app/screens/Cpu.dart';
 import 'package:soporte_tecnico_app/Administrador/Administrador.dart';
 import 'package:soporte_tecnico_app/screens/PrinterProblem.dart';
 import 'package:soporte_tecnico_app/screens/Ups.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart'; // generado por flutterfire CLI
 
 
 
 
-void main() {
-  runApp(const MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
