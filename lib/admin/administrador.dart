@@ -105,20 +105,23 @@ class AdminPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-            appBar: AppBar(
-        backgroundColor: Colors.white,
+backgroundColor: Color.fromARGB(255, 10, 25, 47),
+      appBar: AppBar(
+        backgroundColor: Color.fromARGB(255, 10, 25, 47),
         centerTitle: true,
+        toolbarHeight: 100,
+        automaticallyImplyLeading: false, // <-- Esto elimina la flecha back
         title: GestureDetector(
           onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Logo presionado 👋'),
-                duration: Duration(seconds: 2),
-              ),
-            );
+            Navigator.pushNamed(context, '/');
           },
-          child: const FlutterLogo(size: 40), // 👈 logo por defecto de Flutter
+          child: SizedBox(
+            height: 100, // Ajusta la altura del logo
+            child: Image.asset(
+              'assets/imagenes/Checkfix-logo-bg.png',
+              fit: BoxFit.contain,
+            ),
+          ),
         ),
       ),
       body: ListView(
@@ -130,6 +133,7 @@ class AdminPanel extends StatelessWidget {
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
+                color: Colors.white,
               ),
               textAlign: TextAlign.center,
             ),
@@ -141,7 +145,8 @@ class AdminPanel extends StatelessWidget {
                 "Tickets Pendientes",
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 20
+                  fontSize: 20,
+                  color: Colors.white,
                 ),
               ),
             ),
@@ -153,7 +158,8 @@ class AdminPanel extends StatelessWidget {
                 "Tickets Cerrados",
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 20
+                  fontSize: 20,
+                  color: Colors.white,
                 ),
               ),
             ),
@@ -165,7 +171,8 @@ class AdminPanel extends StatelessWidget {
                 "Tickets Suspendidos",
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 20
+                  fontSize: 20,
+                  color: Colors.white,
                 ),
               ),
             ),
