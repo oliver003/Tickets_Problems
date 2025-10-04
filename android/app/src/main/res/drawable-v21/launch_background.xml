@@ -4,9 +4,9 @@
     <item android:drawable="@drawable/bg_color" />  <!-- Aqui pones la ruta del color de fondo -->
 
     <!-- You can insert your own image assets here -->
-    <item>
+    <!-- <item>
         <bitmap
             android:gravity="center"
-            android:src="@mipmap/ic_launcher" /> <!-- Aqui pones la ruta de la imagen centrada -->
-    </item>
+            android:src="@mipmap/ic_launcher" /> Aqui pones la ruta de la imagen centrada
+    </item> -->
 </layer-list>
