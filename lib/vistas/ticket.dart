@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:path_provider/path_provider.dart';
+import 'package:open_file/open_file.dart';
+import 'dart:io';
+
 //import 'package:ticket_ilumel_1/vistas/soporte.dart';
 
 class Ticket extends StatelessWidget {
@@ -136,10 +142,37 @@ class TicketView extends StatelessWidget {
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Descarga simulada')),
+                      onPressed: () async {
+                        final pdf = pw.Document();
+
+                        pdf.addPage(
+                          pw.Page(
+                            build: (pw.Context context) => pw.Column(
+                              crossAxisAlignment: pw.CrossAxisAlignment.start,
+                              children: [
+                                pw.Text(ticketData["titulo"] ?? '', style: pw.TextStyle(fontSize: 24, fontWeight: pw.FontWeight.bold)),
+                                pw.SizedBox(height: 16),
+                                pw.Text("Usuario: ${ticketData["usuario"] ?? ''}"),
+                                pw.Text("Correo: ${ticketData["correo"] ?? ''}"),
+                                pw.Text("Asunto: ${ticketData["asunto"] ?? ''}"),
+                                pw.Text("Descripción: ${ticketData["descripcion"] ?? ''}"),
+                                pw.Text("Fecha: ${ticketData["fecha"] ?? ''}"),
+                                pw.Text("Estado: ${ticketData["estado"] ?? ''}", style: pw.TextStyle(color: PdfColor.fromInt(0xFFFFA726))),
+                              ],
+                            ),
+                          ),
                         );
+
+                        final output = await getTemporaryDirectory();
+                        final file = File("${output.path}/ticket.pdf");
+                        await file.writeAsBytes(await pdf.save());
+
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('PDF generado. Abriendo...')),
+                          );
+                          await OpenFile.open(file.path);
+                        }
                       },
                     ),
                   ],

@@ -105,7 +105,7 @@ class Cellphone extends StatelessWidget {
               ],
             );
           }),
-          const SizedBox(height: 20),
+          const SizedBox(height: 15),
           // Botón de soporte técnico
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -113,9 +113,24 @@ class Cellphone extends StatelessWidget {
               children: [
                 Expanded(
                   child: ElevatedButton.icon(
-                    icon: const Icon(Icons.support_agent),
-                    label: const Text('Contactar soporte técnico'),
-                    style: ElevatedButton.styleFrom(),
+                    icon: const Icon(Icons.support_agent, color: Colors.white),
+                    label: const Text(
+                      'Contactar soporte técnico',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Color(0xFF233554),
+                      padding: const EdgeInsets.symmetric(vertical: 18),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      elevation: 6,
+                    ),
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
@@ -125,7 +140,7 @@ class Cellphone extends StatelessWidget {
                       );
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => Support()),
+                        MaterialPageRoute(builder: (context) => const Support()),
                       );
                     },
                   ),
@@ -133,6 +148,7 @@ class Cellphone extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: 20),
         ],
       ),
     );

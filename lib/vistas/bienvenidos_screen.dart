@@ -1,6 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 
+const kBackgroundColor = Color(0xFF0A192F);
+const kButtonColor = Color(0xFF233554);
+const kButtonTextColor = Colors.white;
+
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
 
@@ -78,7 +82,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     'Te ayudamos a resolver tus problemas técnicos paso a paso.',
                     style: TextStyle(
                       fontSize: 16,
-                      color: Colors.white,
+                      color: Colors.white70,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -91,6 +95,20 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   onLongPressStart: _onLongPressStart,
                   onLongPressEnd: _onLongPressEnd,
                   child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: kButtonColor,
+                      foregroundColor: kButtonTextColor,
+                      padding: const EdgeInsets.symmetric(vertical: 18),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      elevation: 6,
+                      textStyle: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.1,
+                      ),
+                    ),
                     onPressed: _onPressed,
                     child: Text(
                       _contador > 0

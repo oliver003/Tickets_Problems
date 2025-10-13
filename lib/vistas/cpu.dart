@@ -113,7 +113,7 @@ class CPUSolutionsPage extends StatelessWidget {
             );
           }),
 
-         SizedBox(height: 20), // distancia de la lista
+         const SizedBox(height: 20), // distancia de la lista
 
           // boton de soporte tecnico
           Padding(
@@ -122,21 +122,34 @@ class CPUSolutionsPage extends StatelessWidget {
               children: [
                 Expanded(
                   child: ElevatedButton.icon(
-                    icon: Icon(Icons.support_agent), // Paquete de iconos de Flutter
-                    label: Text('Contactar soporte técnico'), // Texto del boton
+                    icon: const Icon(Icons.support_agent, color: Colors.white),
+                    label: const Text(
+                      'Contactar soporte técnico',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
                     style: ElevatedButton.styleFrom(
-                      // Aqui editas el estilo del boton
+                      backgroundColor: Color(0xFF233554),
+                      padding: const EdgeInsets.symmetric(vertical: 18),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      elevation: 6,
                     ),
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text('Redirigiendo al soporte técnico...'), // Texto en cuanto le das click
-                          duration: Duration(seconds: 2), // Duracion de la ventana desplegada
+                        const SnackBar(
+                          content: Text('Redirigiendo al soporte técnico...'),
+                          duration: Duration(seconds: 2),
                         ),
                       );
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => Support()), // Pagina a la que se conecta el boton
+                        MaterialPageRoute(builder: (context) => const Support()),
                       );
                     },
                   ),

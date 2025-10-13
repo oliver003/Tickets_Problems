@@ -60,7 +60,7 @@ class _PinAccessPageState extends State<PinAccessPage>
         focusNode: _focusNodes[index],
         keyboardType: TextInputType.number,
         textAlign: TextAlign.center,
-        obscureText: true,
+        obscureText: false,
         maxLength: 1,
         style: const TextStyle(
           color: Colors.white,

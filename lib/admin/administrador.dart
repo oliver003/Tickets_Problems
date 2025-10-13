@@ -59,7 +59,7 @@ class AdminPanel extends StatelessWidget {
                   leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true)),
                   bottomTitles: AxisTitles(
                     sideTitles: SideTitles(
-                      showTitles: false,
+                      showTitles: true,
                       getTitlesWidget: (value, meta) {
                         final index = value.toInt();
                         return Text(dias[index], style: const TextStyle(fontSize: 12, color: Colors.white));
@@ -74,20 +74,23 @@ class AdminPanel extends StatelessWidget {
                   return BarChartGroupData(
                     x: i,
                     barRods: [
-                      BarChartRodData(toY: value.toDouble(), color: Colors.blue, width: 20),
+                      BarChartRodData(toY: value.toDouble(), color: Colors.blueAccent, width: 20, borderRadius: BorderRadius.circular(6)),
                     ],
                     showingTooltipIndicators: [0],
                     barsSpace: 4,
                   );
                 }),
+                gridData: FlGridData(show: false),
+                borderData: FlBorderData(show: false),
               ),
             ),
           ),
           const SizedBox(height: 12),
           Text("Total de Tickets esta semana: $totalSemana",
-            style: TextStyle( 
+            style: const TextStyle(
               color: Colors.white,
               fontSize: 16,
+              fontWeight: FontWeight.w600,
             )
           ),
         ],
@@ -100,18 +103,21 @@ class AdminPanel extends StatelessWidget {
       stream: FirebaseFirestore.instance
           .collection('Registro-Tickets')
           .where('Status', isEqualTo: estado)
+          .orderBy('Fecha', descending: false) // Para cambiar su orden a true, editar el indice en Firestore Database. De lo contrario dara Error.
           .snapshots(),
       builder: (context, snapshot) {
+        if (snapshot.hasError) return Text('Error: ${snapshot.error}', style: TextStyle(color: Colors.white));
         if (!snapshot.hasData) {
-          return Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator());
         }
 
         if (snapshot.data!.docs.isEmpty) {
           return Padding(
             padding: const EdgeInsets.all(8.0),
             child: Text("No hay tickets $estado",
-              style: TextStyle( 
-                color: Colors.white,
+              style: const TextStyle(
+                color: Colors.white70,
+                fontStyle: FontStyle.italic,
               )
             ),
           );
@@ -119,39 +125,47 @@ class AdminPanel extends StatelessWidget {
 
         return ListView.builder(
           shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
+          physics: const NeverScrollableScrollPhysics(),
           itemCount: snapshot.data!.docs.length,
           itemBuilder: (context, index) {
             DocumentSnapshot document = snapshot.data!.docs[index];
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
               child: Card(
+                color: const Color(0xFF233554),
+                elevation: 4,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
                 child: ListTile(
-                  title: Text(document['Asunto']),
+                  title: Text(document['Asunto'], style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Nombre: ${document['Nombre']}'),
-                      Text('Correo: ${document['Correo']}'),
-                      Text('Descripción: ${document['Descripcion']}'),
-                      Text('Status: ${document['Status']}'),
-                      Text('Fecha: ${document['Fecha'].toDate().toString()}'),
+                      Text('Nombre: ${document['Nombre']}', style: const TextStyle(color: Colors.white70)),
+                      Text('Correo: ${document['Correo']}', style: const TextStyle(color: Colors.white70)),
+                      Text('Descripción: ${document['Descripcion']}', style: const TextStyle(color: Colors.white70)),
+                      Text('Status: ${document['Status']}', style: const TextStyle(color: Colors.orangeAccent)),
+                      Text('Fecha: ${document['Fecha'].toDate().toString().substring(0, 16)}', style: const TextStyle(color: Colors.white54)),
                     ],
                   ),
                   trailing: IconButton(
-                    icon: Icon(Icons.edit),
+                    icon: const Icon(Icons.edit, color: Colors.blueAccent),
                     onPressed: () {
                       showDialog(
                         context: context,
                         builder: (context) {
                           String? status = document['Status'];
                           return AlertDialog(
-                            title: Text('Editar Estado del Ticket'),
+                            backgroundColor: const Color(0xFF112240),
+                            title: const Text('Editar Estado del Ticket', style: TextStyle(color: Colors.white)),
                             content: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 DropdownButtonFormField(
                                   value: status,
+                                  dropdownColor: const Color(0xFF233554),
+                                  style: const TextStyle(color: Colors.white),
                                   onChanged: (value) {
                                     status = value.toString();
                                   },
@@ -170,8 +184,11 @@ class AdminPanel extends StatelessWidget {
                                     ),
                                   ],
                                 ),
-                                SizedBox(height: 10),
+                                const SizedBox(height: 10),
                                 ElevatedButton(
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.blueAccent,
+                                  ),
                                   onPressed: () {
                                     FirebaseFirestore.instance
                                         .collection('Registro-Tickets')
@@ -179,7 +196,7 @@ class AdminPanel extends StatelessWidget {
                                         .update({'Status': status});
                                     Navigator.pop(context);
                                   },
-                                  child: Text('Aceptar'),
+                                  child: const Text('Aceptar', style: TextStyle(color: Colors.white)),
                                 ),
                               ],
                             ),
@@ -200,18 +217,18 @@ class AdminPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 10, 25, 47),
+      backgroundColor: const Color.fromARGB(255, 10, 25, 47),
       appBar: AppBar(
-        backgroundColor: Color.fromARGB(255, 10, 25, 47),
+        backgroundColor: const Color.fromARGB(255, 10, 25, 47),
         centerTitle: true,
         toolbarHeight: 100,
-        automaticallyImplyLeading: false, // <-- Esto elimina la flecha back
+        automaticallyImplyLeading: false,
         title: GestureDetector(
           onTap: () {
             Navigator.pushNamed(context, '/');
           },
           child: SizedBox(
-            height: 100, // Ajusta la altura del logo
+            height: 100,
             child: Image.asset(
               'assets/imagenes/Checkfix-logo-bg.png',
               fit: BoxFit.contain,
@@ -226,20 +243,25 @@ class AdminPanel extends StatelessWidget {
             child: Text(
               'Panel de Administrador',
               style: TextStyle(
-                fontSize: 22,
+                fontSize: 26,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
+                letterSpacing: 1.2,
               ),
               textAlign: TextAlign.center,
             ),
           ),
-          SizedBox(height: 20),
+          const SizedBox(height: 20),
           ExpansionTile(
+            backgroundColor: const Color(0xFF112240),
+            collapsedBackgroundColor: const Color(0xFF233554),
+            iconColor: Colors.blueAccent,
+            collapsedIconColor: Colors.white,
             title: const Center(
               child: Text(
                 "📊 Detalles Avanzados",
                 style: TextStyle(
-                  fontWeight: FontWeight.bold, 
+                  fontWeight: FontWeight.bold,
                   fontSize: 20,
                   color: Colors.white,
                 ),
@@ -261,7 +283,7 @@ class AdminPanel extends StatelessWidget {
                       const Text(
                         "📅 Estadísticas Semanales",
                         style: TextStyle(
-                          fontSize: 18, 
+                          fontSize: 18,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
                         ),
@@ -270,8 +292,8 @@ class AdminPanel extends StatelessWidget {
                       const SizedBox(height: 16),
                       const Text(
                         "🗓️ Estadísticas Mensuales",
-                        style: TextStyle (
-                          fontSize: 18, 
+                        style: TextStyle(
+                          fontSize: 18,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
                         ),
@@ -284,7 +306,11 @@ class AdminPanel extends StatelessWidget {
             ],
           ),
           ExpansionTile(
-            title: Center(
+            backgroundColor: const Color(0xFF112240),
+            collapsedBackgroundColor: const Color(0xFF233554),
+            iconColor: Colors.orange,
+            collapsedIconColor: Colors.white,
+            title: const Center(
               child: Text(
                 "🎟 Tickets Pendientes",
                 style: TextStyle(
@@ -297,7 +323,11 @@ class AdminPanel extends StatelessWidget {
             children: [_buildTicketList("Pendiente")],
           ),
           ExpansionTile(
-            title: Center(
+            backgroundColor: const Color(0xFF112240),
+            collapsedBackgroundColor: const Color(0xFF233554),
+            iconColor: Colors.green,
+            collapsedIconColor: Colors.white,
+            title: const Center(
               child: Text(
                 "🎞 Tickets Cerrados",
                 style: TextStyle(
@@ -310,7 +340,11 @@ class AdminPanel extends StatelessWidget {
             children: [_buildTicketList("Cerrado")],
           ),
           ExpansionTile(
-            title: Center(
+            backgroundColor: const Color(0xFF112240),
+            collapsedBackgroundColor: const Color(0xFF233554),
+            iconColor: Colors.red,
+            collapsedIconColor: Colors.white,
+            title: const Center(
               child: Text(
                 "🎫 Tickets Suspendidos",
                 style: TextStyle(
@@ -398,7 +432,7 @@ class _EstadisticasMensualesState extends State<EstadisticasMensuales> {
             color: Colors.white,
             fontSize: 16,
           ),
-          dropdownColor: Color.fromARGB(255, 10, 25, 47),
+          dropdownColor: Color(0xFF233554),
           value: mesSeleccionado,
           items: meses.map((mes) {
             return DropdownMenuItem(
@@ -427,7 +461,7 @@ class _EstadisticasMensualesState extends State<EstadisticasMensuales> {
                   value: conteo['Pendiente']?.toDouble() ?? 0,
                   color: Colors.orange,
                   title: '${conteo['Pendiente']} Pendientes',
-                  titleStyle: TextStyle( 
+                  titleStyle: const TextStyle(
                     color: Colors.white,
                   )
                 ),
@@ -435,7 +469,7 @@ class _EstadisticasMensualesState extends State<EstadisticasMensuales> {
                   value: conteo['Cerrado']?.toDouble() ?? 0,
                   color: Colors.green,
                   title: '${conteo['Cerrado']} Cerrados',
-                  titleStyle: TextStyle(
+                  titleStyle: const TextStyle(
                     color: Colors.white,
                   )
                 ),
@@ -443,7 +477,7 @@ class _EstadisticasMensualesState extends State<EstadisticasMensuales> {
                   value: conteo['Suspendido']?.toDouble() ?? 0,
                   color: Colors.red,
                   title: '${conteo['Suspendido']} Suspendidos',
-                  titleStyle: TextStyle(
+                  titleStyle: const TextStyle(
                     color: Colors.white,
                   )
                 ),
@@ -453,10 +487,11 @@ class _EstadisticasMensualesState extends State<EstadisticasMensuales> {
         ),
         const SizedBox(height: 10),
         Text(
-          'Total de tickets en el mes: $total', 
-          style: TextStyle(
+          'Total de tickets en el mes: $total',
+          style: const TextStyle(
             color: Colors.white,
             fontSize: 16,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ],
